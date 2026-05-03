@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soru</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+  }
+
+  /* Arka plan container */
+  .background-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* Arka plan resmi */
+  .background-container img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    top: 0;
+    left: 0;
+  }
+
+  /* Soru kutusu */
+  .question-box {
+    position: absolute;
+    top: 5%;
+    left: 10%;
+    width: 50%;
+    background: #FFEB3B;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  }
+
+  .question-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 30px;
+    width: 200px;
+    height: 15px;
+    background: repeating-linear-gradient(
+      45deg,
+      #7B68EE,
+      #7B68EE 10px,
+      transparent 10px,
+      transparent 20px
+    );
+    border-radius: 3px;
+  }
+
+  .question-text {
+    color: #2196F3;
+    font-size: 18px;
+    font-weight: 600;
+    text-align: center;
+    letter-spacing: 1px;
+    margin-top: 10px;
+    line-height: 1.6;
+  }
+
+  /* Buton katmanı */
+  .container {
+    position: absolute;
+    bottom: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 800px;
+  }
+
+  /* Grid layout için wrapper - dikey */
+  .questions-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+  }
+
+  .btn {
+    padding: 0;
+    border: none;
+      background: pink
+      ;
+      border-radius:50px; 
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.3s ease;
+  }
+
+  .btn:hover {
+    transform: scale(1.05);
+  }
+
+  .btn-letter {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  #a .btn-letter { background: #E91E63; }
+  #b .btn-letter { background: #E91E63; }
+  #c .btn-letter { background: #E91E63; }
+  #d .btn-letter { background: #E91E63; }
+
+  .btn-text {
+    text-align: left;
+    font-weight: 600;
+    color: #2196F3;
+    font-size: 20px;
+    line-height: 1.4;
+  }
+
+  .icon {
+    font-size: 20px;
+    display: none;
+    margin-left: 10px;
+  }
+
+  .btn.answered {
+    background: rgba(255, 255, 255, 0.3);
+    padding: 15px 20px;
+    border-radius: 15px;
+  }
+
+  .btn.correct {
+    background: rgba(76, 175, 80, 0.2);
+    padding: 15px 20px;
+    border-radius: 15px;
+  }
+
+  .btn.wrong {
+    background: rgba(244, 67, 54, 0.2);
+    padding: 15px 20px;
+    border-radius: 15px;
+  }
+
+  /* Navigation butonları */
+  .nav-buttons {
+    position: absolute;
+    bottom: 3%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 20px;
+  }
+
+  .nav-btn {
+    padding: 12px 30px;
+    border-radius: 25px;
+    border: none;
+    background: #FFD700;
+    color: #333;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .nav-btn:hover {
+    background: #FFC700;
+    transform: scale(1.05);
+  }
+
+  .nav-btn:active {
+    transform: scale(0.95);
+  }
+
+  /* RESPONSIVE DESIGN */
+
+  @media (max-width: 767px) {
+    .question-box {
+      top: 5%;
+      right: 5%;
+      left: 5%;
+      width: auto;
+      padding: 20px;
+    }
+
+    .question-box::before {
+      width: 80px;
+    }
+
+    .question-text {
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .container {
+      bottom: 12%;
+      width: 95%;
+    }
+
+    .questions-grid {
+      gap: 15px;
+    }
+
+    .btn {
+      gap: 12px;
+    }
+
+    .btn-letter {
+      width: 45px;
+      height: 45px;
+      font-size: 20px;
+    }
+
+    .btn-text {
+      font-size: 13px;
+    }
+
+    .nav-btn {
+      padding: 10px 20px;
+      font-size: 14px;
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .question-box {
+      width: 50%;
+    }
+
+    .question-text {
+      font-size: 16px;
+    }
+
+    .container {
+      width: 85%;
+      max-width: 550px;
+    }
+
+    .btn-letter {
+      width: 50px;
+      height: 50px;
+    }
+
+    .btn-text {
+      font-size: 14px;
+    }
+  }
+
+</style>
+</head>
+
+<body>
+
+<div class="background-container">
+
+  <img src="./üc.svg" alt="bg">
+
+  
+
+  <div class="container">
+    <div class="questions-grid">
+      <button class="btn" id="a" onclick="checkAnswer(this, false)">
+        <div class="btn-letter">A</div>
+        <div class="btn-text">KURU YEMİŞLERİN KABUKLARINI YERE ATMAK<span class="icon">❌</span></div>
+      </button>
+
+      <button class="btn" id="b" onclick="checkAnswer(this, false)">
+        <div class="btn-letter">B</div>
+        <div class="btn-text">SOKAKLARA, PİKNİK VE PARK ALANLARINA ÇÖP ATMAMAK<span class="icon">❌</span></div>
+      </button>
+
+      <button class="btn" id="c" onclick="checkAnswer(this, true)">
+        <div class="btn-letter">C</div>
+        <div class="btn-text">SEBZE VE MEYVELERI YIKAMADAN YEMEK<span class="icon">✅</span></div>
+      </button>
+
+      <button class="btn" id="d" onclick="checkAnswer(this, false)">
+        <div class="btn-letter">D</div>
+        <div class="btn-text">CAM ŞİŞELERİ, PLASTİKLERİ VE KAĞITLARI GERİ DÖNÜŞÜME ATMAK<span class="icon">❌</span></div>
+      </button>
+    </div>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="nav-btn" onclick="goToPrevious()">← GERİ</button>
+    <button class="nav-btn" onclick="goToNext()">İLERİ →</button>
+  </div>
+
+</div>
+
+<script>
+  let answered = false;
+
+  // Skor sistemi
+  function initializeScore() {
+    if (!localStorage.getItem('score')) {
+      localStorage.setItem('score', '0');
+    }
+  }
+
+  function incrementScore() {
+    const currentScore = parseInt(localStorage.getItem('score')) || 0;
+    localStorage.setItem('score', currentScore + 1);
+  }
+
+  initializeScore();
+
+  // Ses efektleri için Web Audio API
+  function playApplauseSound() {
+    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    const now = audioContext.currentTime;
+
+    // Alkış sesi - yüksek frekanslı beeps
+    for (let i = 0; i < 3; i++) {
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+
+      osc.connect(gain);
+      gain.connect(audioContext.destination);
+
+      osc.frequency.value = 800 + (i * 100);
+      osc.type = 'sine';
+
+      gain.gain.setValueAtTime(0.3, now + i * 0.1);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + i * 0.1 + 0.2);
+
+      osc.start(now + i * 0.1);
+      osc.stop(now + i * 0.1 + 0.2);
+    }
+  }
+
+  function playWrongSound() {
+    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    const now = audioContext.currentTime;
+
+    // Yanlış sesi - düşük frekanslı buzzer
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    osc.connect(gain);
+    gain.connect(audioContext.destination);
+
+    osc.frequency.setValueAtTime(200, now);
+    osc.frequency.linearRampToValueAtTime(100, now + 0.3);
+    osc.type = 'square';
+
+    gain.gain.setValueAtTime(0.3, now);
+    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+
+    osc.start(now);
+    osc.stop(now + 0.3);
+  }
+
+  function checkAnswer(btn, isCorrect) {
+    if (answered) return;
+    answered = true;
+
+    // Tıklanan butona icon göster
+    const icon = btn.querySelector(".icon");
+    icon.style.display = "inline";
+
+    if (isCorrect) {
+      // Doğru cevap seçildi
+      btn.classList.add("answered", "correct");
+      incrementScore();
+      playApplauseSound();
+    } else {
+      // Yanlış cevap seçildi - yanlış butonu işaretle
+      btn.classList.add("answered", "wrong");
+      playWrongSound();
+
+      // Doğru cevabı bul ve göster
+      const buttons = document.querySelectorAll(".btn");
+      buttons.forEach(button => {
+        const isCorrectBtn = button.querySelector(".icon").textContent === "✅";
+        if (isCorrectBtn) {
+          button.classList.add("answered", "correct");
+          button.querySelector(".icon").style.display = "inline";
+        }
+      });
+    }
+  }
+
+  function goToNext() {
+    window.location.href = "4page.html";
+  }
+
+  function goToPrevious() {
+    window.location.href = "2page.html";
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doğru-Yanlış Eşleştirme</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+  }
+
+  /* Arka plan container */
+  .background-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* Arka plan resmi */
+  .background-container img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    top: 0;
+    left: 0;
+  }
+
+  /* Draggable icons container */
+  .icons-container {
+    position: absolute;
+    top: 8%;
+    left: 32%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 600px;
+    z-index: 10;
+  }
+
+  .draggable-icon {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 50px;
+    cursor: grab;
+    user-select: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease;
+  }
+
+  .draggable-icon:active {
+    cursor: grabbing;
+    transform: scale(1.1);
+  }
+
+  #checkmark {
+    background: #4CAF50;
+  }
+
+  #xmark {
+    background: #F44336;
+  }
+
+  .icon-label {
+    position: absolute;
+    top: 110px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    color: #333;
+    width: 100px;
+  }
+
+  .check-label {
+    color: #4CAF50;
+  }
+
+  .x-label {
+    color: #F44336;
+  }
+
+  /* Statements container */
+  .statements-container {
+    position: absolute;
+    left: 5%;
+    top: 35%;
+    width: 45%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .statement-box {
+    background: rgba(255, 255, 255, 0.95);
+    border: 3px solid #9C27B0;
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-height: 80px;
+    transition: all 0.3s ease;
+  }
+
+  .statement-box:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  }
+
+  .statement-circle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #9C27B0;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    color: white;
+    font-weight: bold;
+  }
+
+  .statement-text {
+    color: #333;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .statement-box.completed {
+    opacity: 0.8;
+  }
+
+  /* Navigation butonları */
+  .nav-buttons {
+    position: absolute;
+    bottom: 3%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 20px;
+  }
+
+  .nav-btn {
+    padding: 12px 30px;
+    border-radius: 25px;
+    border: none;
+    background: #FFD700;
+    color: #333;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .nav-btn:hover {
+    background: #FFC700;
+    transform: scale(1.05);
+  }
+
+  .nav-btn:active {
+    transform: scale(0.95);
+  }
+
+  /* RESPONSIVE DESIGN */
+
+  @media (max-width: 767px) {
+    .icons-container {
+      top: 5%;
+      left: 50%;
+      gap: 60px;
+    }
+
+    .draggable-icon {
+      width: 70px;
+      height: 70px;
+      font-size: 35px;
+    }
+
+    .icon-label {
+      top: 80px;
+      font-size: 11px;
+      width: 70px;
+    }
+
+    .statements-container {
+      left: 2.5%;
+      top: 25%;
+      width: 95%;
+      gap: 15px;
+    }
+
+    .statement-box {
+      padding: 15px;
+      min-height: 70px;
+    }
+
+    .statement-circle {
+      width: 40px;
+      height: 40px;
+      font-size: 20px;
+    }
+
+    .statement-text {
+      font-size: 13px;
+    }
+
+    .nav-btn {
+      padding: 10px 20px;
+      font-size: 14px;
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .icons-container {
+      gap: 200px;
+    }
+
+    .statements-container {
+      width: 50%;
+      top: 22%;
+    }
+
+    .statement-box {
+      min-height: 75px;
+    }
+
+    .btn-text {
+      font-size: 14px;
+    }
+  }
+
+</style>
+</head>
+
+<body>
+
+<div class="background-container">
+
+  <img src="./sayfa6.svg" alt="bg">
+
+  <div class="icons-container">
+    <div style="position: relative;">
+      <div class="draggable-icon" id="checkmark" draggable="true">✓</div>
+   
+    </div>
+    <div style="position: relative;">
+      <div class="draggable-icon" id="xmark" draggable="true">✕</div>
+    
+    </div>
+  </div>
+
+  <div class="statements-container">
+    <div class="statement-box" data-answer="correct">
+      <div class="statement-circle">1</div>
+      <div class="statement-text">ALLAH (C.C) TEMİZDİR, TEMİZ OLANI SEVER</div>
+    </div>
+
+    <div class="statement-box" data-answer="wrong">
+      <div class="statement-circle">2</div>
+      <div class="statement-text">BEDEN VE ELBİSE TEMİZLİĞİ SAĞLIĞIMIZI KORUMAK İÇİN ZORUNLU DEĞİLDİR</div>
+    </div>
+
+    <div class="statement-box" data-answer="correct">
+      <div class="statement-circle">3</div>
+      <div class="statement-text">MANEVİ TEMİZLİK KÖTÜ DUYGU VE DÜŞÜNCELERDEN ARINDIR</div>
+    </div>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="nav-btn" onclick="goToPrevious()">← GERİ</button>
+    <button class="nav-btn" onclick="goToNext()" id="nextBtn" style="opacity: 0.5; cursor: not-allowed; pointer-events: none;">İLERİ →</button>
+  </div>
+
+</div>
+
+<script>
+  let draggedIcon = null;
+  let completedStatements = 0;
+  const totalStatements = 3;
+
+  const checkmark = document.getElementById('checkmark');
+  const xmark = document.getElementById('xmark');
+  const statementBoxes = document.querySelectorAll('.statement-box');
+  const nextBtn = document.getElementById('nextBtn');
+
+  // Ses efektleri için Web Audio API
+  function playApplauseSound() {
+    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    const now = audioContext.currentTime;
+
+    // Alkış sesi - yüksek frekanslı beeps
+    for (let i = 0; i < 3; i++) {
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+
+      osc.connect(gain);
+      gain.connect(audioContext.destination);
+
+      osc.frequency.value = 800 + (i * 100);
+      osc.type = 'sine';
+
+      gain.gain.setValueAtTime(0.3, now + i * 0.1);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + i * 0.1 + 0.2);
+
+      osc.start(now + i * 0.1);
+      osc.stop(now + i * 0.1 + 0.2);
+    }
+  }
+
+  function playWrongSound() {
+    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    const now = audioContext.currentTime;
+
+    // Yanlış sesi - düşük frekanslı buzzer
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    osc.connect(gain);
+    gain.connect(audioContext.destination);
+
+    osc.frequency.setValueAtTime(200, now);
+    osc.frequency.linearRampToValueAtTime(100, now + 0.3);
+    osc.type = 'square';
+
+    gain.gain.setValueAtTime(0.3, now);
+    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+
+    osc.start(now);
+    osc.stop(now + 0.3);
+  }
+
+  // Drag start
+  checkmark.addEventListener('dragstart', (e) => {
+    draggedIcon = 'correct';
+    e.dataTransfer.effectAllowed = 'copy';
+    e.target.style.opacity = '0.7';
+  });
+
+  xmark.addEventListener('dragstart', (e) => {
+    draggedIcon = 'wrong';
+    e.dataTransfer.effectAllowed = 'copy';
+    e.target.style.opacity = '0.7';
+  });
+
+  // Drag end
+  checkmark.addEventListener('dragend', (e) => {
+    e.target.style.opacity = '1';
+  });
+
+  xmark.addEventListener('dragend', (e) => {
+    e.target.style.opacity = '1';
+  });
+
+  // Drop zone
+  statementBoxes.forEach(box => {
+    box.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'copy';
+      box.style.backgroundColor = 'rgba(156, 39, 176, 0.1)';
+    });
+
+    box.addEventListener('dragleave', (e) => {
+      box.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+    });
+
+    box.addEventListener('drop', (e) => {
+      e.preventDefault();
+      box.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+
+      const correctAnswer = box.getAttribute('data-answer');
+
+      if (draggedIcon === correctAnswer && !box.classList.contains('completed')) {
+        // Correct answer
+        box.classList.add('completed');
+        playApplauseSound();
+
+        const icon = draggedIcon === 'correct' ? '✓' : '✕';
+        const color = draggedIcon === 'correct' ? '#4CAF50' : '#F44336';
+
+        const circle = box.querySelector('.statement-circle');
+        circle.textContent = icon;
+        circle.style.background = color;
+
+        completedStatements++;
+
+        if (completedStatements === totalStatements) {
+          enableNextButton();
+        }
+      } else if (!box.classList.contains('completed') && box.textContent.trim() === '') {
+        // Wrong answer
+        playWrongSound();
+      }
+    });
+  });
+
+  function enableNextButton() {
+    nextBtn.style.opacity = '1';
+    nextBtn.style.cursor = 'pointer';
+    nextBtn.style.pointerEvents = 'auto';
+    incrementScore();
+  }
+
+  // Skor sistemi
+  function incrementScore() {
+    const currentScore = parseInt(localStorage.getItem('score')) || 0;
+    localStorage.setItem('score', currentScore + 1);
+  }
+
+  function goToNext() {
+    window.location.href = "7page.html";
+  }
+
+  function goToPrevious() {
+    window.location.href = "5page.html";
+  }
+</script>
+
+</body>
+</html>
